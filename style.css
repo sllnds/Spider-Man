@@ -1,0 +1,1297 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing:border-box;
+}
+
+
+html, body {
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+
+body {
+
+  font-family:"Outfit", sans-serif;
+
+  background:
+  radial-gradient(circle at top,#16489a 0%,#0b1224 45%,#05070d 100%);
+
+  color:white;
+
+}
+
+
+
+.game {
+
+  width:100vw;
+  height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  position:relative;
+
+  overflow:hidden;
+
+}
+
+
+
+/* CITY BACKGROUND */
+
+
+.game::after {
+
+  content:"";
+
+  position:absolute;
+
+  bottom:0;
+  left:0;
+
+  width:100%;
+  height:25%;
+
+
+  background:
+  linear-gradient(
+  to top,
+  #05070d,
+  transparent
+  );
+
+
+  clip-path:polygon(
+  0 40%,
+  8% 40%,
+  8% 20%,
+  15% 20%,
+  15% 55%,
+  25% 55%,
+  25% 15%,
+  32% 15%,
+  32% 50%,
+  45% 50%,
+  45% 25%,
+  55% 25%,
+  55% 60%,
+  70% 60%,
+  70% 10%,
+  78% 10%,
+  78% 45%,
+  90% 45%,
+  90% 25%,
+  100% 25%,
+  100% 100%,
+  0 100%
+  );
+
+
+  z-index:0;
+
+}
+
+
+
+
+/* SPIDER WEBS */
+
+
+.web {
+
+position:absolute;
+
+width:220px;
+height:220px;
+
+border:2px solid rgba(255,255,255,.18);
+
+border-radius:50%;
+
+z-index:1;
+
+}
+
+
+.web::before,
+.web::after {
+
+content:"";
+
+position:absolute;
+
+inset:35px;
+
+border:2px solid rgba(255,255,255,.15);
+
+border-radius:50%;
+
+}
+
+
+.web::after {
+
+inset:70px;
+
+}
+
+
+
+.web1 {
+
+top:-90px;
+left:-90px;
+
+}
+
+
+.web2 {
+
+bottom:-100px;
+right:-100px;
+
+}
+
+
+
+
+
+.floating-web {
+
+position:absolute;
+
+width:2px;
+height:180px;
+
+background:rgba(255,255,255,.15);
+
+z-index:1;
+
+animation:swing 4s infinite ease-in-out;
+
+}
+
+
+.w1 {
+
+left:15%;
+top:0;
+
+}
+
+
+.w2 {
+
+right:20%;
+top:0;
+
+animation-delay:1s;
+
+}
+
+
+.w3 {
+
+left:50%;
+top:-50px;
+
+animation-delay:2s;
+
+}
+
+
+
+@keyframes swing {
+
+
+0%,100%{
+
+transform:rotate(10deg);
+
+}
+
+50%{
+
+transform:rotate(-10deg);
+
+}
+
+}
+
+
+
+
+
+/* COLORS GLOW */
+
+
+.glow {
+
+position:absolute;
+
+width:350px;
+height:350px;
+
+filter:blur(100px);
+
+opacity:.25;
+
+}
+
+
+.glow-red {
+
+background:#d71920;
+
+right:-100px;
+top:20%;
+
+}
+
+
+.glow-blue {
+
+background:#0066ff;
+
+left:-100px;
+bottom:20%;
+
+}
+
+
+
+
+/* SCREENS */
+
+
+.screen {
+
+display:none;
+
+width:85vw;
+
+max-width:800px;
+
+height:90vh;
+
+padding:20px;
+
+text-align:center;
+
+color:white;
+
+z-index:5;
+
+}
+
+
+
+.screen.active {
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+
+
+
+
+/* TEXT */
+
+
+h1 {
+
+font-family:"Bangers",cursive;
+
+font-size:55px;
+
+letter-spacing:3px;
+
+line-height:1.2;
+
+margin:15px;
+
+
+text-shadow:
+
+3px 3px #d71920,
+-3px -3px #0066ff;
+
+
+}
+
+
+
+p {
+
+font-size:20px;
+
+line-height:1.6;
+
+margin:12px;
+
+}
+
+
+
+
+/* BUTTONS */
+
+
+button {
+
+width:100%;
+
+max-width:600px;
+
+padding:16px;
+
+margin:10px;
+
+
+font-family:"Outfit",sans-serif;
+
+font-weight:700;
+
+font-size:20px;
+
+letter-spacing:1px;
+
+
+color:white;
+
+
+background:
+
+linear-gradient(
+90deg,
+#d71920,
+#0066ff
+);
+
+
+border:2px solid white;
+
+border-radius:14px;
+
+
+box-shadow:
+
+0 0 15px rgba(0,102,255,.5);
+
+
+cursor:pointer;
+
+
+transition:.25s;
+
+}
+
+
+
+button:hover {
+
+transform:translateY(-4px) scale(1.03);
+
+
+box-shadow:
+
+0 0 25px rgba(215,25,32,.8);
+
+
+}
+
+
+
+button:active {
+
+transform:translateY(2px);
+
+}
+/* SPIDER LOGO */
+
+
+.hero-logo {
+
+width:140px;
+
+height:140px;
+
+position:relative;
+
+margin-bottom:20px;
+
+animation:floatLogo 3s infinite ease-in-out;
+
+}
+
+
+
+.hero-logo.small {
+
+transform:scale(.55);
+
+margin-bottom:-20px;
+
+}
+
+
+
+.spider-symbol {
+
+width:100px;
+
+height:100px;
+
+background:
+
+linear-gradient(
+135deg,
+#d71920,
+#8b0000
+);
+
+
+border-radius:50%;
+
+position:absolute;
+
+top:20px;
+
+left:20px;
+
+
+box-shadow:
+
+0 0 30px rgba(215,25,32,.8);
+
+
+}
+
+
+
+.spider-symbol::before {
+
+content:"";
+
+position:absolute;
+
+width:10px;
+
+height:90px;
+
+background:white;
+
+left:45px;
+
+top:5px;
+
+box-shadow:
+
+-35px 0 white,
+35px 0 white;
+
+
+}
+
+
+
+.spider-symbol::after {
+
+content:"";
+
+position:absolute;
+
+width:80px;
+
+height:10px;
+
+background:white;
+
+left:10px;
+
+top:45px;
+
+box-shadow:
+
+0 -30px white,
+0 30px white;
+
+}
+
+
+
+@keyframes floatLogo {
+
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+
+}
+
+
+
+
+
+/* QUIZ */
+
+
+.top-bar {
+
+font-size:22px;
+
+font-weight:700;
+
+margin-bottom:15px;
+
+letter-spacing:2px;
+
+}
+
+
+
+.question-card {
+
+
+width:100%;
+
+
+background:
+
+rgba(255,255,255,.08);
+
+
+backdrop-filter:blur(12px);
+
+
+border:
+
+2px solid rgba(255,255,255,.4);
+
+
+
+border-radius:20px;
+
+
+padding:25px;
+
+
+box-shadow:
+
+0 0 30px rgba(0,0,0,.4);
+
+
+}
+
+
+
+.question-card h2 {
+
+
+font-size:28px;
+
+line-height:1.5;
+
+
+margin:5px;
+
+
+}
+
+
+
+
+#answers {
+
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:15px;
+
+margin-top:20px;
+
+width:100%;
+
+
+}
+
+
+
+
+.answer {
+
+
+font-family:"Outfit",sans-serif;
+
+
+font-size:19px;
+
+
+min-height:75px;
+
+
+background:
+
+rgba(255,255,255,.95);
+
+
+color:#111;
+
+
+border:
+
+2px solid #0066ff;
+
+
+border-radius:15px;
+
+
+padding:15px;
+
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+text-align:center;
+
+
+transition:.2s;
+
+
+}
+
+
+
+.answer:hover {
+
+
+background:#d71920;
+
+color:white;
+
+
+border-color:white;
+
+
+}
+
+
+
+
+
+#wrong-message {
+
+
+color:#ff4d4d;
+
+font-weight:700;
+
+margin-top:15px;
+
+
+}
+
+
+
+
+
+/* CAKE */
+
+
+
+.cake {
+
+
+width:240px;
+
+height:180px;
+
+position:relative;
+
+transform:scale(.85);
+
+margin:10px;
+
+
+}
+
+
+
+.cake-body {
+
+
+position:absolute;
+
+
+bottom:0;
+
+
+width:240px;
+
+
+height:90px;
+
+
+background:
+
+linear-gradient(
+90deg,
+#d71920,
+#0066ff
+);
+
+
+
+border:
+
+5px solid white;
+
+
+border-radius:12px;
+
+
+}
+
+
+
+.cake-top {
+
+
+position:absolute;
+
+
+top:45px;
+
+
+width:240px;
+
+
+height:35px;
+
+
+background:white;
+
+
+border:
+
+5px solid #d71920;
+
+
+border-radius:10px;
+
+
+}
+
+
+
+.candle {
+
+
+position:absolute;
+
+
+width:8px;
+
+
+height:45px;
+
+
+background:
+
+linear-gradient(
+#fff,
+#0066ff
+);
+
+
+z-index:3;
+
+
+}
+
+
+
+.candle::after {
+
+
+content:"";
+
+
+position:absolute;
+
+
+width:10px;
+
+
+height:10px;
+
+
+background:#d71920;
+
+
+top:-10px;
+
+
+border-radius:50%;
+
+
+}
+
+
+
+.candle.off::after {
+
+display:none;
+
+}
+
+
+
+
+
+.candle.off::before {
+
+
+content:"";
+
+
+position:absolute;
+
+
+width:8px;
+
+height:8px;
+
+
+background:white;
+
+
+top:-15px;
+
+
+box-shadow:
+
+8px -10px white,
+-8px -20px white,
+8px -30px white;
+
+
+animation:smoke 1.5s forwards;
+
+
+}
+
+
+
+@keyframes smoke {
+
+
+from{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+
+to{
+
+opacity:0;
+transform:translateY(-50px);
+
+}
+
+
+}
+
+
+
+
+
+/* CANDLES POSITION */
+
+
+.c1 {left:20px; top:0;}
+.c2 {left:40px; top:0;}
+.c3 {left:60px; top:0;}
+.c4 {left:80px; top:0;}
+.c5 {left:100px; top:0;}
+.c6 {left:120px; top:0;}
+.c7 {left:140px; top:0;}
+.c8 {left:160px; top:0;}
+.c9 {left:180px; top:0;}
+.c10 {left:200px; top:0;}
+
+.c11 {left:30px; top:20px;}
+.c12 {left:60px; top:20px;}
+.c13 {left:90px; top:20px;}
+.c14 {left:120px; top:20px;}
+.c15 {left:150px; top:20px;}
+.c16 {left:180px; top:20px;}
+
+.c17 {left:45px; top:5px;}
+.c18 {left:75px; top:5px;}
+.c19 {left:135px; top:5px;}
+.c20 {left:165px; top:5px;}
+/* FINAL MESSAGE SCREEN */
+
+
+.final-message {
+
+
+height:100vh;
+
+width:100vw;
+
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+
+flex-direction:column;
+
+
+text-align:center;
+
+
+background:
+
+radial-gradient(
+circle at top,
+#16489a,
+#05070d
+);
+
+
+position:relative;
+
+
+overflow:hidden;
+
+
+}
+
+
+
+.final-message::before {
+
+
+content:"";
+
+
+position:absolute;
+
+
+width:300px;
+
+height:300px;
+
+
+border-radius:50%;
+
+
+border:
+
+2px solid rgba(255,255,255,.15);
+
+
+top:-100px;
+
+left:-100px;
+
+
+box-shadow:
+
+inset 0 0 40px rgba(255,255,255,.1);
+
+
+}
+
+
+
+.final-message::after {
+
+
+content:"";
+
+
+position:absolute;
+
+
+width:300px;
+
+height:300px;
+
+
+border-radius:50%;
+
+
+border:
+
+2px solid rgba(255,255,255,.15);
+
+
+bottom:-100px;
+
+right:-100px;
+
+
+}
+
+
+
+.final-message h1 {
+
+
+z-index:2;
+
+
+font-family:"Bangers",cursive;
+
+
+font-size:70px;
+
+
+}
+
+
+
+.final-message p {
+
+
+z-index:2;
+
+
+font-size:28px;
+
+
+max-width:700px;
+
+
+}
+
+
+
+
+
+/* HOVER EFFECT FROM JS */
+
+
+.web-hover {
+
+
+animation:webPulse .4s;
+
+
+}
+
+
+
+@keyframes webPulse {
+
+
+0%{
+
+filter:brightness(1);
+
+}
+
+
+50%{
+
+filter:brightness(1.5);
+
+}
+
+
+100%{
+
+filter:brightness(1);
+
+}
+
+
+}
+
+
+
+
+
+/* IPAD / TABLET */
+
+
+@media(min-width:768px){
+
+
+
+.screen {
+
+
+width:700px;
+
+
+max-width:85vw;
+
+
+}
+
+
+
+h1 {
+
+
+font-size:60px;
+
+
+}
+
+
+
+p {
+
+
+font-size:22px;
+
+
+}
+
+
+
+.answer {
+
+
+font-size:21px;
+
+
+}
+
+
+
+.question-card h2 {
+
+
+font-size:30px;
+
+
+}
+
+
+
+button {
+
+
+font-size:22px;
+
+
+}
+
+
+
+}
+
+
+
+
+
+/* SMALL PHONES */
+
+
+@media(max-width:600px){
+
+
+
+h1 {
+
+
+font-size:42px;
+
+
+}
+
+
+
+p {
+
+
+font-size:17px;
+
+
+}
+
+
+
+#answers {
+
+
+grid-template-columns:1fr;
+
+
+}
+
+
+
+.question-card {
+
+
+padding:18px;
+
+
+}
+
+
+
+.answer {
+
+
+min-height:60px;
+
+
+font-size:17px;
+
+
+}
+
+
+
+.hero-logo {
+
+
+transform:scale(.8);
+
+
+}
+
+
+
+}
